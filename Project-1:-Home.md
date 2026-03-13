@@ -51,14 +51,44 @@ Iron Ore Shaders:
 
 After I was finally able to bring all the assets into Unity, I recreated the textures in a very minimal way. This was partly due to time constraints and partly because I was still frustrated with Blender after the earlier import issues. Once the simplified textures were in place, I began assembling all the components directly inside Unity.
 
-**Concept Sketch:**  
-*(Insert concept sketch image here)*
+**Concept Sketch:** 
+ 
+<img width="598" height="691" alt="image" src="https://github.com/user-attachments/assets/a56e868a-c370-4fdb-b77e-935cb912b5e6" />
 
 From this point forward, the focus shifted to arranging the models, adjusting scale and lighting, and rebuilding the overall look of the knick‑knack within Unity’s environment.
+
+Next came the scripting and the dynamic behavior of the knick‑knack. I wanted the scene to visually change depending on the time of day, giving the piece a more “alive” and reactive feel. To achieve this, I introduced two spheres—one representing the sun and one representing the moon. Only one is visible at a time, depending on the current hour. I also added nighttime fog, reduced the main light intensity during evening hours, and placed small light sources throughout the town to create a warm, nighttime atmosphere.
+
+In addition to time‑based changes, I implemented four core weather conditions: **clear**, **cloudy**, **rain**, and **snow**. Based on the weather returned by the API, the scene updates by enabling particle systems, adding supplemental models, and playing ambient sound effects that match the conditions. These elements help the knick‑knack feel connected to the real world rather than being a static display.
+
+Next was the iron‑ore element. I wanted the ore to float and bounce around inside the snow‑globe portion of the knick‑knack, giving the scene a sense of motion and whimsy. This turned out to be surprisingly difficult due to several early mistakes (see Section 5 for details), but after multiple iterations, the behavior became stable and worked as intended.
+
+For more information on what features were cut, what bugs remain, and what I would like to implement in the future, see **Section 5**.
+
+Next came the second knick‑knack. For this one, I wanted to take a different approach. Since many of the dynamic features—like weather changes or time‑of‑day transitions—aren’t always easy to demonstrate on command, I decided to create a **control cube**. Depending on which face of the cube is oriented toward the camera, it changes the settings of the main knick‑knack in real time. This essentially acts as a visual “debug controller,” allowing me to force specific conditions for testing and demonstration.
+
+While the control cube can be a bit finicky at times, it works relatively well as long as the camera tracking behaves. It made testing far easier and allowed me to reliably showcase features that would otherwise depend on unpredictable real‑world data.
+
+If the program does not run as expected, the most likely cause is that certain files were not pushed correctly due to the `.gitignore` configuration. To run the project successfully, you will need the following:
+
+- **Unity** (latest version)
+- **Vuforia** (latest version)
+- **A valid Weather API key**
+
+Make sure all required Unity project files, Vuforia packages, and configuration assets are present before launching the scene.
 
 ---
 
 ## 3. Walkthrough
+
+Attached below is the walkthrough video. The recording provides additional background information and includes a full demonstration of the knick‑knack in action.
+
+Due to the difficult and sometimes finicky nature of capturing clean images from Unity while the AR program is running, some of the screenshots may appear slightly lower in quality. I apologize for that in advance.
+
+To use the main knick‑knack cube, begin by facing the **“1”** side of the tracking cube toward the camera. This is the correct orientation for the initial view. From there, you can rotate the cube left or right to reveal the other sides and their corresponding information.  
+Below are several images showcasing each face of the cube.
+
+To use the **debug cube**, place it within the camera’s frame as well. Its orientation is more sensitive than the main tracking cube, so you may need to experiment a bit to find the correct alignment. When positioned properly, the text on the debug cube will appear upright and readable to the camera.
 
 ---
 
@@ -79,6 +109,9 @@ From this point forward, the focus shifted to arranging the models, adjusting sc
 - **Stylized Clouds** by *PolyOne Studio*  
 - **Low Poly Houses – Free Pack** by *Palmov Island*
 
+**2D Assets**  
+- Various online sources for photographic textures used in the project.
+
 **Development Assistance**  
 - GitHub Copilot provided support during development and debugging.
 - **Varsha Govardhanam** — troubleshooting and brainstorming support, including Unity/Blender import–export guidance and collision setup assistance.
@@ -89,3 +122,28 @@ From this point forward, the focus shifted to arranging the models, adjusting sc
 ---
 
 ## 5. Final Thoughts / Conclusion
+
+### Known Bugs
+- Occasionally, the iron‑ore rock will spawn outside the glass trinket shell.  
+- The camera may fail to track properly if the cube is not oriented correctly (e.g., if the numbers appear reversed to the camera).  
+- Lighting inconsistencies sometimes cause the cube to appear much darker than intended.  
+- Particle effects may leak outside their intended boundaries.  
+- The camera can accidentally detect the wrong side of the debug cube while it’s being rotated, triggering an incorrect mode.  
+- Sound levels are not fully normalized.
+
+---
+
+### Things to Implement in the Future
+- Add proper light refraction to create realistic glare and reflections on the glass.  
+- Have the sun and moon move according to their real‑world positions rather than remaining stationary.  
+- Allow the iron‑ore rock to move independently of the cube, creating a “shakeable snow‑globe” effect. This feature was cut but remains a goal for future development.  
+- Remove unused or outdated code.  
+- Improve naming conventions and clean up project bloat.
+
+---
+
+### Takeaways
+This project was incredibly interesting and rewarding, but also challenging. Blender’s finicky behavior—especially when transferring advanced textures into Unity—was a major source of frustration. Unity, on the other hand, became much easier to work with once I shifted toward using its built‑in tools and assets rather than trying to script everything from scratch.
+
+Despite the hurdles, the project provided valuable experience in AR development, asset pipelines, and dynamic scene design.
+
