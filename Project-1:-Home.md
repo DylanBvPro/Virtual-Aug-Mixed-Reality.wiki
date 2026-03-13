@@ -65,7 +65,15 @@ Next was the iron‑ore element. I wanted the ore to float and bounce around ins
 
 For more information on what features were cut, what bugs remain, and what I would like to implement in the future, see **Section 5**.
 
+<img width="220" height="338" alt="image" src="https://github.com/user-attachments/assets/e378f1a0-509b-4b89-8930-8597aceb789e" />
+
+<img width="362" height="329" alt="image" src="https://github.com/user-attachments/assets/65b5c2f3-f643-4f78-a906-586d1ac32f8e" />
+
 Next came the second knick‑knack. For this one, I wanted to take a different approach. Since many of the dynamic features—like weather changes or time‑of‑day transitions—aren’t always easy to demonstrate on command, I decided to create a **control cube**. Depending on which face of the cube is oriented toward the camera, it changes the settings of the main knick‑knack in real time. This essentially acts as a visual “debug controller,” allowing me to force specific conditions for testing and demonstration.
+
+<img width="244" height="221" alt="image" src="https://github.com/user-attachments/assets/b1692ee5-1f4e-4ce2-962c-50d341e33aa5" />
+
+<img width="208" height="188" alt="image" src="https://github.com/user-attachments/assets/e7af1d72-5774-4972-8f97-20ce4241e013" />
 
 While the control cube can be a bit finicky at times, it works relatively well as long as the camera tracking behaves. It made testing far easier and allowed me to reliably showcase features that would otherwise depend on unpredictable real‑world data.
 
@@ -88,7 +96,17 @@ Due to the difficult and sometimes finicky nature of capturing clean images from
 To use the main knick‑knack cube, begin by facing the **“1”** side of the tracking cube toward the camera. This is the correct orientation for the initial view. From there, you can rotate the cube left or right to reveal the other sides and their corresponding information.  
 Below are several images showcasing each face of the cube.
 
+<img width="267" height="373" alt="image" src="https://github.com/user-attachments/assets/285a9e68-2132-49f6-b90b-b4e65bcfa5ef" />
+
+<img width="239" height="372" alt="image" src="https://github.com/user-attachments/assets/0e7da3b6-7af2-4a1f-ae69-3700e6d4bb75" />
+
 To use the **debug cube**, place it within the camera’s frame as well. Its orientation is more sensitive than the main tracking cube, so you may need to experiment a bit to find the correct alignment. When positioned properly, the text on the debug cube will appear upright and readable to the camera.
+
+<img width="175" height="188" alt="image" src="https://github.com/user-attachments/assets/e8bf9f6d-388c-49f5-adf1-7c4a9352f45d" />
+
+<img width="348" height="364" alt="image" src="https://github.com/user-attachments/assets/f1c8da88-4879-4e60-a043-9881801c9505" />
+
+<img width="398" height="344" alt="image" src="https://github.com/user-attachments/assets/4fbc8ddd-9d71-41c1-98b9-ca94087dc277" />
 
 ---
 
