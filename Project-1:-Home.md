@@ -91,6 +91,8 @@ Make sure all required Unity project files, Vuforia packages, and configuration 
 
 Attached below is the walkthrough video. The recording provides additional background information and includes a full demonstration of the knick‑knack in action.
 
+[Youtube](https://youtu.be/IpcrliE2LnI)
+
 Due to the difficult and sometimes finicky nature of capturing clean images from Unity while the AR program is running, some of the screenshots may appear slightly lower in quality. I apologize for that in advance.
 
 To use the main knick‑knack cube, begin by facing the **“1”** side of the tracking cube toward the camera. This is the correct orientation for the initial view. From there, you can rotate the cube left or right to reveal the other sides and their corresponding information.  
@@ -148,6 +150,9 @@ To use the **debug cube**, place it within the camera’s frame as well. Its ori
 - Particle effects may leak outside their intended boundaries.  
 - The camera can accidentally detect the wrong side of the debug cube while it’s being rotated, triggering an incorrect mode.  
 - Sound levels are not fully normalized.
+- Models occasionally clip through each other—not because they move incorrectly, but because Unity sometimes renders them in the wrong depth order.
+- A recurring and extremely disruptive issue: **“Unity Vuforia Engine: Failed Driver Config Load Error.”**  
+  This error appeared at random, often halting progress for 30 minutes to an hour before resolving itself without explanation. It caused significant delays and was completely unpredictable.
 
 ---
 
